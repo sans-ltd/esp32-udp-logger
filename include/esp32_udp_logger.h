@@ -32,6 +32,7 @@ void esp32_udp_logger_set_broadcast(bool enable);
 
 uint32_t esp32_udp_logger_get_drop_count(void);
 const char *esp32_udp_logger_get_hostname(void);
+void esp32_udp_logger_set_hostname(const char *hostname);
 
 #ifdef __cplusplus
 }

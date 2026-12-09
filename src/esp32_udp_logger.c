@@ -89,6 +89,13 @@ const char *esp32_udp_logger_get_hostname(void)
   return s_hostname;
 }
 
+void esp32_udp_logger_set_hostname(const char *hostname)
+{
+  if (!hostname) return;
+  strncpy(s_hostname, hostname, sizeof(s_hostname) - 1);
+  s_hostname[sizeof(s_hostname) - 1] = '\0';
+}
+
 static bool compute_broadcast_from_any_netif(struct in_addr *out)
 {
   if (!out) return false;
