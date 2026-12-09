@@ -8,7 +8,7 @@ repository: "https://github.com/AchimPieters/esp32-udp-logger"
 issues: "https://github.com/AchimPieters/esp32-udp-logger/issues"
 license: "MIT"
 dependencies:
-  idf: ">=5.4"
+  idf: ">=5.3"
 targets:
   - "esp32"
   - "esp32c2"
