@@ -29,6 +29,7 @@ void esp32_udp_logger_stop(void);
 bool esp32_udp_logger_bind(const char *ipv4, uint16_t port);
 void esp32_udp_logger_unbind(void);
 void esp32_udp_logger_set_broadcast(bool enable);
+void esp32_udp_logger_set_forward_to_original_logger(bool enable);
 
 uint32_t esp32_udp_logger_get_drop_count(void);
 const char *esp32_udp_logger_get_hostname(void);

@@ -52,6 +52,7 @@ static int s_rx_sock = -1;
 static struct sockaddr_in s_bcast;
 static bool s_bcast_ready = false;
 static bool s_bcast_enabled = true;
+static bool s_forward_to_original_logger = true;
 
 static struct sockaddr_in s_unicast;
 static bool s_unicast_ready = false;
@@ -87,6 +88,11 @@ static void make_hostname_once(void)
 const char *esp32_udp_logger_get_hostname(void)
 {
   return s_hostname;
+}
+
+void esp32_udp_logger_set_forward_to_original_logger(bool enable)
+{
+  s_forward_to_original_logger = enable;
 }
 
 void esp32_udp_logger_set_hostname(const char *hostname)
@@ -203,7 +209,7 @@ static void queue_line(const char *data, size_t len)
 static int udp_vprintf(const char *fmt, va_list ap)
 {
   int n1 = 0;
-  if (s_prev_vprintf) {
+  if (s_prev_vprintf && s_forward_to_original_logger) {
     va_list ap2;
     va_copy(ap2, ap);
     n1 = s_prev_vprintf(fmt, ap2);
