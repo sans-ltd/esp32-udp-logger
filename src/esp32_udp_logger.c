@@ -93,7 +93,7 @@ static bool compute_broadcast_from_any_netif(struct in_addr *out)
 {
   if (!out) return false;
 
-  const char *keys[] = {"WIFI_STA_DEF", "ETH_DEF"};
+  const char *keys[] = {"WIFI_STA_DEF", "ETH_DEF", "WIFI_AP_DEF", "WIFI_NAN_DEF", "PPP_DEF", "SLIP_DEF", "OT_DEF"};
   for (size_t i = 0; i < sizeof(keys)/sizeof(keys[0]); i++) {
     esp_netif_t *n = esp_netif_get_handle_from_ifkey(keys[i]);
     if (!n) continue;
